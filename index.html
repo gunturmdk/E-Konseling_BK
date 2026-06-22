@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Konseling BK SMK Merdeka</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Institutional palette — teal anchor + warm amber accent */
+            --primary: #0D9488;
+            --primary-dark: #0F766E;
+            --primary-light: #F0FDFA;
+            --accent: #D97706;
+            --bg-body: #F4F5F4;
+            --bg-card: #FFFFFF;
+            --text-dark: #1B2430;
+            --text-muted: #667085;
+            --border: #E6E8EB;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --shadow-sm: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+            --shadow-md: 0 4px 10px -2px rgba(16, 24, 40, 0.08), 0 2px 4px -2px rgba(16, 24, 40, 0.04);
+            --shadow-lg: 0 14px 28px -8px rgba(16, 24, 40, 0.14), 0 4px 8px -4px rgba(16, 24, 40, 0.06);
+            --radius-md: 14px;
+            --radius-sm: 9px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-body);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            letter-spacing: -0.02em;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            background-image: radial-gradient(circle at 0% 0%, rgba(13, 148, 136, 0.04), transparent 45%);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Global Components --- */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+            transition: box-shadow 0.25s ease, transform 0.25s ease;
+        }
+        .card:hover { box-shadow: var(--shadow-md); }
+
+        .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 600;
+            font-family: var(--font-display);
+            letter-spacing: -0.01em;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+        }
+        .btn:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+        .btn:active { transform: translateY(0); }
+        .btn-outline { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+        .btn-outline:hover { background: var(--bg-body); color: var(--text-dark); }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-danger:hover { background: #DC2626; }
+        .btn-success { background: var(--success); color: #fff; }
+        .btn-success:hover { background: #059669; }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            margin-top: 8px;
+            margin-bottom: 16px;
+            outline: none;
+            transition: all 0.2s ease;
+            background-color: #FAFAFA;
+        }
+        .form-control:focus { 
+            border-color: var(--primary); 
+            background-color: #FFF;
+            box-shadow: 0 0 0 3px var(--primary-light); 
+        }
+        label { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+
+        /* --- Login Screen --- */
+        #auth-screen {
+            position: fixed; inset: 0;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(13, 148, 136, 0.10), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(217, 119, 6, 0.08), transparent 40%),
+                linear-gradient(160deg, #F4F5F4 0%, #E9EBEA 100%);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1000;
+        }
+        .login-wrapper {
+            width: 100%; max-width: 400px;
+            box-shadow: var(--shadow-lg);
+            border: none;
+        }
+        .login-header { text-align: center; margin-bottom: 30px; }
+        .brand-mark {
+            width: 64px; height: 64px; margin: 0 auto 18px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 16px -4px rgba(13, 148, 136, 0.35);
+        }
+        .brand-mark i { font-size: 26px; color: #fff; margin: 0; }
+        .login-header h1 { font-size: 25px; color: var(--text-dark); font-weight: 800; }
+        .login-header p { font-size: 14px; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.02em; }
+        .login-hint {
+            margin-top: 20px; font-size: 13px; color: #0369A1; text-align: center;
+            background: #E0F2FE; padding: 12px; border-radius: var(--radius-sm); border: 1px solid #BAE6FD;
+        }
+
+        /* --- Dashboard Layout --- */
+        #app-layout { display: none; height: 100%; display: flex; }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            display: flex; flex-direction: column;
+            z-index: 10;
+        }
+        .sidebar-header {
+            padding: 22px 24px; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; gap: 14px;
+        }
+        .sidebar-header .brand-mark { width: 40px; height: 40px; margin: 0; border-radius: 11px; box-shadow: none; }
+        .sidebar-header .brand-mark i { font-size: 17px; }
+        .sidebar-header h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+        .sidebar-header span { font-size: 11px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+        
+        .sidebar-menu { padding: 20px 14px; list-style: none; flex-grow: 1; }
+        .menu-item {
+            padding: 12px 16px; margin-bottom: 4px;
+            border-radius: var(--radius-sm); font-size: 14.5px; font-weight: 500;
+            color: var(--text-muted); cursor: pointer;
+            display: flex; align-items: center; gap: 14px; transition: all 0.18s;
+            position: relative; border-left: 3px solid transparent;
+        }
+        .menu-item i { font-size: 17px; width: 22px; text-align: center; }
+        .menu-item:hover { background: var(--bg-body); color: var(--primary-dark); }
+        .menu-item.active { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; border-left-color: var(--primary); }
+        .menu-item.active i { color: var(--primary); }
+        
+        .user-panel {
+            padding: 18px 20px; border-top: 1px solid var(--border); background: #FAFAFA;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .user-avatar {
+            width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+            background: var(--primary-light); color: var(--primary-dark);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 14px; font-family: var(--font-display);
+        }
+        .user-info { display: flex; align-items: center; gap: 12px; overflow: hidden; }
+        .user-info h4 { font-size: 14.5px; color: var(--text-dark); margin-bottom: 1px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .user-info p { font-size: 12.5px; color: var(--text-muted); }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1; display: flex; flex-direction: column;
+            background: var(--bg-body); position: relative;
+        }
+        .topbar {
+            height: 72px; background: var(--bg-card); border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; padding: 0 32px;
+            font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--text-dark);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .content-area {
+            padding: 32px; flex-grow: 1; overflow-y: auto;
+        }
+
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- UI Specifics --- */
+        .grid-cards {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+        }
+        .dash-card {
+            display: flex; align-items: center; gap: 18px; padding: 22px;
+            cursor: pointer; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: all 0.25s;
+        }
+        .dash-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+        .dash-icon {
+            width: 52px; height: 52px; border-radius: 13px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 21px; background: var(--primary-light); color: var(--primary); flex-shrink: 0;
+        }
+        .dash-card h3 { font-size: 15.5px; margin-bottom: 3px; color: var(--text-dark); font-weight: 700; }
+        
+        /* List Tables/Items */
+        .data-list { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-card); overflow: hidden; box-shadow: var(--shadow-sm); }
+        .data-item {
+            padding: 18px 22px; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center; transition: background 0.18s;
+        }
+        .data-item:last-child { border-bottom: none; }
+        .data-item:hover { background: #FAFBFB; }
+        
+        .badge { padding: 5px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; }
+        .badge-pending { background: #FEF3C7; color: #B45309; }
+        .badge-success { background: #D1FAE5; color: #047857; }
+        .badge-danger { background: #FEE2E2; color: #B91C1C; }
+
+        /* --- Chat Application --- */
+        .chat-app {
+            display: flex; flex-direction: column; height: calc(100vh - 140px);
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .chat-header {
+            padding: 18px 22px; border-bottom: 1px solid var(--border); background: #FFF;
+            display: flex; align-items: center; gap: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); z-index: 2;
+        }
+        .chat-body {
+            flex-grow: 1; background: #F6F7F6; padding: 24px; overflow-y: auto;
+            display: flex; flex-direction: column; gap: 10px;
+            background-image: radial-gradient(circle, rgba(13,148,136,0.05) 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+        .bubble {
+            max-width: 65%; padding: 11px 15px; border-radius: 14px; font-size: 14px; line-height: 1.55;
+            box-shadow: 0 1px 2px rgba(16,24,40,0.06); position: relative;
+        }
+        .bubble-in { background: #FFFFFF; align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid var(--border); }
+        .bubble-out { background: var(--primary); align-self: flex-end; border-bottom-right-radius: 4px; color: #fff; }
+        .bubble-out .time { color: rgba(255,255,255,0.75); }
+        .time { font-size: 10.5px; color: #9CA3AF; text-align: right; margin-top: 5px; display: block; }
+        
+        .chat-footer {
+            padding: 14px 22px; background: #FFF; border-top: 1px solid var(--border); display: flex; gap: 12px; align-items: center;
+        }
+        .chat-footer input {
+            flex-grow: 1; padding: 13px 18px; border: 1px solid var(--border); border-radius: 24px; outline: none; background: #F3F4F4; transition: 0.2s; font-size: 14px;
+        }
+        .chat-footer input:focus { background: #FFF; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+        .chat-footer button {
+            width: 46px; height: 46px; border-radius: 50%; border: none; flex-shrink: 0;
+            background: var(--primary); color: white; cursor: pointer; transition: 0.2s; font-size: 15px;
+        }
+        .chat-footer button:hover { background: var(--primary-dark); transform: scale(1.05); }
+        
+        .hidden-role { display: none !important; }
+
+        /* --- Modals --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(17, 24, 39, 0.6); backdrop-filter: blur(4px);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background: var(--bg-card); width: 100%; max-width: 440px;
+            border-radius: 16px; padding: 28px;
+            box-shadow: var(--shadow-lg); transform: translateY(-20px); transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+        .modal-header h3 { font-size: 17px; color: var(--text-dark); font-weight: 700; }
+        .modal-close { background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer; }
+        .modal-close:hover { color: var(--danger); }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+
+        /* --- Toast Notification --- */
+        .toast {
+            position: fixed; bottom: 28px; right: 28px;
+            background: #1F2937; color: #FFF; padding: 13px 22px;
+            border-radius: 11px; font-size: 13.5px; font-weight: 600;
+            box-shadow: var(--shadow-lg); z-index: 3000;
+            display: flex; align-items: center; gap: 11px;
+            transform: translateY(100px); opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast i { font-size: 18px; }
+        .toast.toast-success i { color: #34D399; }
+        .toast.toast-danger i { color: #F87171; }
+    </style>
+</head>
+<body>
+
+    <div id="auth-screen">
+        <div class="login-wrapper card">
+            <div class="login-header">
+                <div class="brand-mark"><i class="fas fa-seedling"></i></div>
+                <h1>E-Konseling BK</h1>
+                <p>SMK MERDEKA BANDUNG</p>
+            </div>
+            
+            <form onsubmit="handleLogin(event)">
+                <label>Username / NIS / NIP</label>
+                <input type="text" id="login-username" class="form-control" placeholder="Masukkan username..." required autocomplete="off">
+                
+                <label>Password</label>
+                <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px; padding: 12px;">Login ke Sistem</button>
+            </form>
+
+            <div class="login-hint">
+                <strong>Simulasi Prototype:</strong><br>
+                Ketik <b>"guru"</b> untuk login sebagai Guru BK.<br>
+                Ketik nama lain (misal <b>"siswa"</b>) untuk login sebagai Siswa.
+            </div>
+        </div>
+    </div>
+
+    <div id="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-mark"><i class="fas fa-seedling"></i></div>
+                <div>
+                    <h2>BK System</h2>
+                    <span>SMK Merdeka</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" onclick="navigate('beranda', 'Beranda Sistem')" data-target="beranda">
+                    <i class="fas fa-home"></i> Beranda
+                </li>
+                
+                <li class="menu-item role-siswa" onclick="navigate('notifikasi', 'Notifikasi Saya')" data-target="notifikasi">
+                    <i class="fas fa-bell"></i> Notifikasi
+                </li>
+                <li class="menu-item role-siswa" onclick="navigate('buat-konseling', 'Mulai Konseling')" data-target="buat-konseling">
+                    <i class="fas fa-plus-circle"></i> Mulai Konseling
+                </li>
+                <li class="menu-item role-siswa" onclick="navigate('ajukan-jadwal', 'Ajukan Jadwal Tatap Muka')" data-target="ajukan-jadwal">
+                    <i class="fas fa-calendar-plus"></i> Ajukan Jadwal
+                </li>
+                
+                <li class="menu-item role-guru" onclick="navigate('kelola-jadwal', 'Manajemen Jadwal Siswa')" data-target="kelola-jadwal">
+                    <i class="fas fa-calendar-check"></i> Kelola Jadwal
+                </li>
+
+                <li class="menu-item" onclick="navigate('riwayat-chat', 'Daftar Percakapan')" data-target="riwayat-chat">
+                    <i class="fas fa-comments"></i> <span id="label-chat-menu">Riwayat Chat</span>
+                </li>
+                <li class="menu-item" onclick="navigate('profil', 'Profil Pengguna')" data-target="profil">
+                    <i class="fas fa-user-circle"></i> Profil Saya
+                </li>
+            </ul>
+
+            <div class="user-panel">
+                <div class="user-info">
+                    <div class="user-avatar" id="sidebar-avatar">U</div>
+                    <div>
+                        <h4 id="sidebar-name">Nama User</h4>
+                        <p id="sidebar-role">Role User</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="btn-outline" style="padding: 8px; border:none; color: var(--danger); background: transparent;" title="Logout">
+                    <i class="fas fa-sign-out-alt" style="font-size: 18px;"></i>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <span id="topbar-title">Beranda Sistem</span>
+            </header>
+
+            <div class="content-area">
+                
+                <div id="beranda" class="page active">
+                    <div class="card" style="border-left: 5px solid var(--primary); background: linear-gradient(to right, #FFF, #F9FAFB);">
+                        <h2 style="margin-bottom: 8px; color: var(--primary-dark);">Selamat datang kembali, <span id="welcome-name">User</span>!</h2>
+                        <p style="color: var(--text-muted); font-size: 15px;">Sistem Layanan Bimbingan Konseling Online SMK Merdeka Bandung.</p>
+                    </div>
+
+                    <div class="grid-cards role-siswa">
+                        <div class="card dash-card" onclick="document.querySelector('[data-target=\'buat-konseling\']').click()">
+                            <div class="dash-icon"><i class="fas fa-comment-dots"></i></div>
+                            <div><h3>Chat Konseling</h3><p style="font-size: 14px; color: var(--text-muted);">Sampaikan keluhanmu</p></div>
+                        </div>
+                        <div class="card dash-card" onclick="document.querySelector('[data-target=\'ajukan-jadwal\']').click()">
+                            <div class="dash-icon" style="color: #0284C7; background: #E0F2FE;"><i class="fas fa-calendar-alt"></i></div>
+                            <div><h3>Janji Temu</h3><p style="font-size: 14px; color: var(--text-muted);">Jadwal tatap muka</p></div>
+                        </div>
+                    </div>
+
+                    <div class="grid-cards role-guru">
+                        <div class="card dash-card" onclick="document.querySelector('[data-target=\'riwayat-chat\']').click()">
+                            <div class="dash-icon"><i class="fas fa-inbox"></i></div>
+                            <div><h3>Pesan Masuk</h3><p style="font-size: 14px; color: var(--text-muted);">1 Belum dibalas</p></div>
+                        </div>
+                        <div class="card dash-card" onclick="document.querySelector('[data-target=\'kelola-jadwal\']').click()">
+                            <div class="dash-icon" style="color: #D97706; background: #FEF3C7;"><i class="fas fa-clipboard-list"></i></div>
+                            <div><h3>Pengajuan Jadwal</h3><p style="font-size: 14px; color: var(--text-muted);">Menunggu verifikasi</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="notifikasi" class="page">
+                    <div class="card" style="max-width: 800px;">
+                        <h3 style="margin-bottom: 20px;">Riwayat Notifikasi</h3>
+                        <div class="data-list" style="box-shadow: none; border: 1px solid var(--border);">
+                            
+                            <div class="data-item" style="padding: 16px; align-items: flex-start;">
+                                <div style="margin-right: 16px; margin-top: 2px;">
+                                    <i class="fas fa-times-circle" style="color: var(--danger); font-size: 20px;"></i>
+                                </div>
+                                <div style="flex-grow: 1;">
+                                    <p style="font-size: 15px; font-weight: 600; color: var(--text-dark);">Pengajuan Jadwal Ditolak</p>
+                                    <p style="font-size: 14px; color: var(--text-muted); margin-top: 4px; line-height: 1.5;">
+                                        <strong>Alasan:</strong> Maaf, pada jam tersebut Bapak ada rapat dinas. Silakan ajukan di hari esok.
+                                    </p>
+                                    <span style="font-size: 12px; color: #9CA3AF; margin-top: 8px; display: block;">Baru saja</span>
+                                </div>
+                            </div>
+
+                            <div class="data-item" style="padding: 16px; align-items: flex-start;">
+                                <div style="margin-right: 16px; margin-top: 2px;">
+                                    <i class="fas fa-check-circle" style="color: var(--success); font-size: 20px;"></i>
+                                </div>
+                                <div style="flex-grow: 1;">
+                                    <p style="font-size: 15px; font-weight: 600; color: var(--text-dark);">Pengajuan Jadwal Diterima</p>
+                                    <p style="font-size: 14px; color: var(--text-muted); margin-top: 4px; line-height: 1.5;">
+                                        Jadwal untuk besok jam 10:00 WIB telah disetujui. <br>
+                                        <strong>Catatan:</strong> Harap bawa buku catatan BK kamu ya.
+                                    </p>
+                                    <span style="font-size: 12px; color: #9CA3AF; margin-top: 8px; display: block;">2 jam yang lalu</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div id="buat-konseling" class="page">
+                    <div class="card" style="max-width: 600px;">
+                        <h3 style="margin-bottom: 24px;">Formulir Keluhan Baru</h3>
+                        <form onsubmit="buatChatBaru(event)">
+                            <label>Topik Permasalahan</label>
+                            <input type="text" id="input-topik" class="form-control" placeholder="Contoh: Kesulitan mengatur waktu belajar" required>
+                            
+                            <label>Pilih Konselor (Guru BK)</label>
+                            <select id="input-guru" class="form-control" required>
+                                <option value="">-- Pilih Guru --</option>
+                                <option value="Pak Aditya">Pak Aditya, S.Pd.</option>
+                                <option value="Bu Kartika">Bu Kartika, M.Pd.</option>
+                                <option value="Pak Yudi">Pak Yudi, S.Pd.</option>
+                                <option value="Bu Popon">Bu Popon, M.Pd.</option>
+                                <option value="Pak Mahesa">Pak Mahesa, S.Pd.</option>
+                            </select>
+
+                            <div style="margin-bottom: 24px; padding: 12px; background: #FAFAFA; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+                                <input type="checkbox" id="input-anonim" style="margin-right: 8px; transform: scale(1.2);">
+                                <label for="input-anonim" style="display:inline; font-weight:500; color:var(--text-dark); cursor: pointer;">Kirim sebagai Anonim (Identitas disembunyikan)</label>
+                            </div>
+
+                            <button type="submit" class="btn" style="width: 100%; padding: 12px;"><i class="fas fa-paper-plane"></i> Mulai Percakapan</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="riwayat-chat" class="page">
+                    <div class="card" style="padding: 0; border: none; background: transparent;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 id="table-chat-title" style="font-size: 20px;">Daftar Percakapan</h3>
+                            <span class="badge badge-success role-siswa" style="font-size: 13px; padding: 8px 14px;">Aktif: <span id="chat-count">1</span>/5 Sesi</span>
+                        </div>
+                        
+                        <div class="data-list" id="chat-list-container">
+                            </div>
+                    </div>
+                </div>
+
+                <div id="ruang-chat" class="page" style="height: 100%;">
+                    <div class="chat-app">
+                        <div class="chat-header">
+                            <button class="btn-outline" style="padding: 8px 12px; border-radius:8px;" onclick="navigate('riwayat-chat', 'Daftar Percakapan')" title="Kembali">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h4 id="room-name" style="margin-bottom: 2px;">Nama Lawan Bicara</h4>
+                                    <p style="font-size: 13px; color: var(--text-muted);" id="room-topic">Topik: ...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-body" id="chat-messages">
+                            </div>
+                        
+                        <form class="chat-footer" onsubmit="kirimChat(event)">
+                            <input type="text" id="chat-input" placeholder="Ketik pesan di sini..." autocomplete="off" required>
+                            <button type="submit" title="Kirim"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="ajukan-jadwal" class="page">
+                    <div class="card" style="max-width: 600px;">
+                        <h3 style="margin-bottom: 24px;">Form Pengajuan Jadwal Tatap Muka</h3>
+                        <form onsubmit="ajukanJadwal(event)">
+                            <label>Guru BK yang Dituju</label>
+                            <select id="jadwal-guru" class="form-control" required>
+                                <option value="">-- Pilih Guru BK --</option>
+                                <option value="Pak Aditya">Pak Aditya, S.Pd.</option>
+                                <option value="Bu Kartika">Bu Kartika, M.Pd.</option>
+                                <option value="Pak Yudi">Pak Yudi, S.Pd.</option>
+                                <option value="Bu Popon">Bu Popon, M.Pd.</option>
+                                <option value="Pak Mahesa">Pak Mahesa, S.Pd.</option>
+                            </select>
+
+                            <label>Waktu Pertemuan</label>
+                            <input type="datetime-local" id="jadwal-waktu" class="form-control" required>
+                            
+                            <label>Keterangan / Tujuan Bertemu</label>
+                            <textarea id="jadwal-keterangan" class="form-control" rows="4" placeholder="Contoh: Saya ingin bertemu di Ruang BK saat jam istirahat untuk membahas penjurusan..." required></textarea>
+                            
+                            <button type="submit" class="btn" style="width: 100%; padding: 12px;"><i class="fas fa-check"></i> Kirim Pengajuan</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="kelola-jadwal" class="page">
+                    <div class="card" style="padding: 0; background: transparent; border: none; box-shadow: none;">
+                        <h3 style="margin-bottom: 20px;">Daftar Pengajuan Masuk</h3>
+                        <div class="data-list" id="jadwal-list-container">
+                            </div>
+                    </div>
+                </div>
+
+                <div id="profil" class="page">
+                    <div class="card" style="max-width: 550px;">
+                        <h3 style="margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px;">Informasi Pribadi</h3>
+                        <table style="width: 100%; text-align: left; font-size: 15px; line-height: 2.5;">
+                            <tr><th style="width: 160px; color: var(--text-muted);">Nama Lengkap</th><td id="prof-nama" style="font-weight: 600;">...</td></tr>
+                            <tr><th style="color: var(--text-muted);">Identitas / No. Induk</th><td id="prof-id">...</td></tr>
+                            
+                            <tr class="role-siswa"><th style="color: var(--text-muted);">Kelas</th><td id="prof-kelas">...</td></tr>
+                            <tr class="role-siswa"><th style="color: var(--text-muted);">Jurusan</th><td id="prof-jurusan">...</td></tr>
+                            <tr class="role-siswa"><th style="color: var(--text-muted);">Wali Kelas</th><td id="prof-wali">...</td></tr>
+                            
+                            <tr><th style="color: var(--text-muted);">Role Sistem</th><td id="prof-role">...</td></tr>
+                            <tr><th style="color: var(--text-muted);">Status Akun</th><td><span class="badge badge-success">Aktif</span></td></tr>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="modal-terima" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Terima Jadwal Pertemuan</h3>
+                <button type="button" class="modal-close" onclick="tutupModal('modal-terima')"><i class="fas fa-times"></i></button>
+            </div>
+            <form onsubmit="konfirmasiTerima(event)">
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">Apakah Anda yakin ingin menerima pengajuan jadwal ini?</p>
+                <label>Pesan / Catatan untuk Siswa (Opsional)</label>
+                <textarea id="catatan-terima" class="form-control" rows="3" placeholder="Misal: Harap bawa buku catatan BK kamu."></textarea>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="tutupModal('modal-terima')">Batal</button>
+                    <button type="submit" class="btn btn-success">Terima Ajuan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-tolak" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tolak Jadwal Pertemuan</h3>
+                <button type="button" class="modal-close" onclick="tutupModal('modal-tolak')"><i class="fas fa-times"></i></button>
+            </div>
+            <form onsubmit="konfirmasiTolak(event)">
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">Silakan berikan alasan penolakan agar siswa dapat memahami penjadwalan ulang.</p>
+                <label>Alasan Penolakan (Wajib)</label>
+                <textarea id="alasan-tolak" class="form-control" rows="3" placeholder="Misal: Maaf, pada jam tersebut Bapak ada rapat dinas. Silakan ajukan di hari esok." required></textarea>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="tutupModal('modal-tolak')">Batal</button>
+                    <button type="submit" class="btn btn-danger">Tolak Ajuan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="global-toast" class="toast">
+        <i class="fas fa-info-circle"></i>
+        <span id="toast-msg">Notifikasi</span>
+    </div>
+
+    <script>
+        /* State Aplikasi */
+        let currRole = '';
+        let userName = '';
+        let jadwalYangDipilih = null; 
+        
+        // Dummy Database Chat
+        let dbChatSiswa = [
+            { id: 1, partner: "Pak Aditya", topik: "Manajemen Waktu", lastMsg: "Baik, coba terapkan jadwal yang saya berikan.", status: "Selesai" }
+        ];
+        let dbChatGuru = [
+            { id: 1, partner: "Guntur (XII RPL 1)", topik: "Manajemen Waktu", lastMsg: "Terima kasih pak sarannya.", status: "Aktif", guruTujuan: "Pak Aditya" },
+            { id: 2, partner: "Siswa Anonim", topik: "Masalah Pribadi", lastMsg: "Saya bingung harus cerita dari mana...", status: "Aktif", guruTujuan: "Bu Kartika" }
+        ];
+
+        // Dummy Database Pengajuan Jadwal — tiap entri ditujukan ke satu guru spesifik
+        let dbJadwal = [
+            { id: 'jdw-1', siswa: "Guntur (XII RPL 1)", waktu: "24 Juni 2026, 10:00 WIB", guruTujuan: "Pak Aditya", keterangan: "Konsultasi masalah karir setelah lulus." },
+            { id: 'jdw-2', siswa: "Andi (X TKJ 2)", waktu: "25 Juni 2026, 13:00 WIB", guruTujuan: "Bu Kartika", keterangan: "Ingin menceritakan kendala belajar di rumah." }
+        ];
+
+        /* --- 1. LOGIN ENGINE --- */
+        function handleLogin(e) {
+            e.preventDefault();
+            const inputUser = document.getElementById('login-username').value.trim().toLowerCase();
+            
+            if (inputUser === 'guru') {
+                currRole = 'guru';
+                userName = 'Pak Aditya';
+            } else {
+                currRole = 'siswa';
+                userName = inputUser.charAt(0).toUpperCase() + inputUser.slice(1);
+            }
+
+            setupInterface();
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('app-layout').style.display = 'flex';
+            navigate('beranda', 'Beranda Sistem');
+            tampilkanToast(`Selamat datang, ${userName}`, 'success');
+        }
+
+        function logout() {
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            document.getElementById('app-layout').style.display = 'none';
+            document.getElementById('auth-screen').style.display = 'flex';
+        }
+
+        /* --- 2. SETUP UI BERDASARKAN ROLE --- */
+        function setupInterface() {
+            document.getElementById('sidebar-name').innerText = userName;
+            document.getElementById('welcome-name').innerText = userName;
+            document.getElementById('prof-nama').innerText = userName;
+            document.getElementById('sidebar-avatar').innerText = userName.trim().charAt(0).toUpperCase();
+
+            const elSiswa = document.querySelectorAll('.role-siswa');
+            const elGuru = document.querySelectorAll('.role-guru');
+
+            if (currRole === 'siswa') {
+                document.getElementById('sidebar-role').innerText = 'Siswa - XII RPL 1';
+                document.getElementById('prof-id').innerText = 'NIS: 10112233';
+                document.getElementById('prof-role').innerText = 'Siswa';
+                
+                // Tambahan Data Siswa
+                document.getElementById('prof-kelas').innerText = 'XII (Dua Belas)';
+                document.getElementById('prof-jurusan').innerText = 'Rekayasa Perangkat Lunak (RPL 1)';
+                document.getElementById('prof-wali').innerText = 'Pak Yudi, S.Kom.';
+                
+                document.getElementById('label-chat-menu').innerText = 'Konseling Saya';
+                document.getElementById('table-chat-title').innerText = 'Riwayat Konseling Saya';
+                
+                elSiswa.forEach(el => el.classList.remove('hidden-role'));
+                elGuru.forEach(el => el.classList.add('hidden-role'));
+                
+                renderTabelChat(dbChatSiswa);
+            } else {
+                document.getElementById('sidebar-role').innerText = 'Guru BK';
+                document.getElementById('prof-id').innerText = 'NIP: 1982000000';
+                document.getElementById('prof-role').innerText = 'Administrator / Konselor';
+                document.getElementById('label-chat-menu').innerText = 'Pesan Masuk';
+                document.getElementById('table-chat-title').innerText = 'Daftar Pesan Siswa';
+
+                elSiswa.forEach(el => el.classList.add('hidden-role'));
+                elGuru.forEach(el => el.classList.remove('hidden-role'));
+                
+                renderTabelChat(dbChatGuru.filter(c => c.guruTujuan === userName));
+                renderJadwalGuru();
+            }
+        }
+
+        /* --- 3. NAVIGASI --- */
+        function navigate(pageId, pageTitle) {
+            document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+            const targetMenu = document.querySelector(`.menu-item[data-target="${pageId}"]`);
+            if (targetMenu) targetMenu.classList.add('active');
+
+            document.getElementById('topbar-title').innerText = pageTitle;
+
+            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        /* --- 4. ENGINE CHAT --- */
+        function renderTabelChat(data) {
+            const container = document.getElementById('chat-list-container');
+            container.innerHTML = '';
+            
+            if(data.length === 0) {
+                container.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-muted);">Belum ada riwayat percakapan.</div>';
+                return;
+            }
+
+            data.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'data-item';
+                el.style.cursor = 'pointer';
+                el.onclick = () => bukaRuangChat(item.partner, item.topik);
+                el.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--bg-body); display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--primary);">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-size:16px; margin-bottom:4px; color: var(--text-dark);">${item.partner}</h4>
+                            <p style="font-size:13px; color:var(--text-muted);">Topik: ${item.topik}</p>
+                        </div>
+                    </div>
+                    <span class="badge ${item.status === 'Aktif' ? 'badge-pending' : 'badge-success'}">${item.status}</span>
+                `;
+                container.appendChild(el);
+            });
+
+            if (currRole === 'siswa') {
+                document.getElementById('chat-count').innerText = data.length;
+            }
+        }
+
+        function buatChatBaru(e) {
+            e.preventDefault();
+            if (dbChatSiswa.length >= 5) {
+                tampilkanToast("Batas maksimal 5 sesi konseling aktif tercapai.", "danger");
+                return;
+            }
+
+            const topik = document.getElementById('input-topik').value;
+            const guru = document.getElementById('input-guru').value;
+            const isAnonim = document.getElementById('input-anonim').checked;
+            
+            dbChatSiswa.unshift({ id: Date.now(), partner: guru, topik: topik, status: "Aktif", lastMsg: "...", guruTujuan: guru });
+            renderTabelChat(dbChatSiswa);
+            e.target.reset();
+            
+            bukaRuangChat(guru, topik);
+        }
+
+        function bukaRuangChat(partner, topik) {
+            document.getElementById('room-name').innerText = partner;
+            document.getElementById('room-topic').innerText = "Topik: " + topik;
+            
+            const box = document.getElementById('chat-messages');
+            box.innerHTML = '';
+            appendBubble(`Sesi percakapan mengenai "${topik}" dimulai. Silakan mulai berinteraksi.`, true);
+
+            navigate('ruang-chat', 'Percakapan Langsung');
+        }
+
+        function kirimChat(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if(!msg) return;
+
+            appendBubble(msg, false, true);
+            input.value = '';
+
+            setTimeout(() => {
+                const balasan = (currRole === 'siswa') ? 
+                    "Baik, silakan ceritakan lebih lanjut agar bapak/ibu bisa memahami situasinya." : 
+                    "Terima kasih atas bimbingannya pak/bu.";
+                appendBubble(balasan, false, false);
+            }, 1000);
+        }
+
+        function appendBubble(text, isSystem = false, isMe = false) {
+            const box = document.getElementById('chat-messages');
+            const el = document.createElement('div');
+            
+            if (isSystem) {
+                el.style.textAlign = 'center';
+                el.style.margin = '10px 0';
+                el.innerHTML = `<span style="background: rgba(0,0,0,0.05); padding: 6px 14px; border-radius: 20px; font-size: 12px; color: var(--text-muted); font-weight: 500;">${text}</span>`;
+            } else {
+                const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                el.className = `bubble ${isMe ? 'bubble-out' : 'bubble-in'}`;
+                el.innerHTML = `${text} <span class="time">${time}</span>`;
+            }
+            
+            box.appendChild(el);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        /* --- 5. MANAJEMEN JADWAL (AJUKAN, TERIMA, TOLAK) --- */
+        function renderJadwalGuru() {
+            const container = document.getElementById('jadwal-list-container');
+            container.innerHTML = '';
+
+            // Guru hanya melihat pengajuan yang ditujukan kepada dirinya sendiri
+            const punyaSaya = dbJadwal.filter(j => j.guruTujuan === userName);
+
+            if (punyaSaya.length === 0) {
+                container.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-muted);">Belum ada pengajuan jadwal yang masuk untuk Anda.</div>';
+                return;
+            }
+
+            punyaSaya.forEach(j => {
+                const el = document.createElement('div');
+                el.className = 'data-item';
+                el.id = j.id;
+                el.innerHTML = `
+                    <div>
+                        <h4 style="font-size: 16px; margin-bottom: 6px;">${j.siswa}</h4>
+                        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">
+                            <i class="far fa-calendar-alt" style="width: 18px;"></i> ${j.waktu}
+                        </p>
+                        <p style="font-size: 14px; color: var(--text-muted);">
+                            <i class="far fa-sticky-note" style="width: 18px;"></i> <strong>Keterangan:</strong> ${j.keterangan}
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-success" onclick="bukaModalRespon('${j.id}', 'terima')"><i class="fas fa-check"></i> Terima</button>
+                        <button class="btn btn-danger" onclick="bukaModalRespon('${j.id}', 'tolak')"><i class="fas fa-times"></i> Tolak</button>
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        function ajukanJadwal(e) {
+            e.preventDefault();
+
+            const guruTujuan = document.getElementById('jadwal-guru').value;
+            const waktuRaw = document.getElementById('jadwal-waktu').value;
+            const keterangan = document.getElementById('jadwal-keterangan').value;
+
+            const waktuFormat = waktuRaw ? new Date(waktuRaw).toLocaleString('id-ID', {
+                day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            }) + ' WIB' : '-';
+
+            dbJadwal.unshift({
+                id: 'jdw-' + Date.now(),
+                siswa: `${userName} (XII RPL 1)`,
+                waktu: waktuFormat,
+                guruTujuan: guruTujuan,
+                keterangan: keterangan
+            });
+
+            tampilkanToast(`Pengajuan ke ${guruTujuan} berhasil dikirim! Menunggu verifikasi.`, "success");
+            e.target.reset();
+            navigate('beranda', 'Beranda Sistem');
+        }
+
+        // Membuka Modal Konfirmasi
+        function bukaModalRespon(rowId, tipe) {
+            jadwalYangDipilih = rowId;
+            if(tipe === 'terima') {
+                document.getElementById('modal-terima').classList.add('active');
+                document.getElementById('catatan-terima').value = ''; 
+            } else if(tipe === 'tolak') {
+                document.getElementById('modal-tolak').classList.add('active');
+                document.getElementById('alasan-tolak').value = ''; 
+            }
+        }
+
+        // Menutup Modal
+        function tutupModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            jadwalYangDipilih = null;
+        }
+
+        // Proses Submit "Terima"
+        function konfirmasiTerima(e) {
+            e.preventDefault();
+            const catatan = document.getElementById('catatan-terima').value;
+            
+            if(jadwalYangDipilih) {
+                document.getElementById(jadwalYangDipilih).style.display = 'none';
+                dbJadwal = dbJadwal.filter(j => j.id !== jadwalYangDipilih);
+            }
+            
+            tutupModal('modal-terima');
+            tampilkanToast("Ajuan jadwal berhasil Diterima.", "success");
+        }
+
+        // Proses Submit "Tolak"
+        function konfirmasiTolak(e) {
+            e.preventDefault();
+            const alasan = document.getElementById('alasan-tolak').value;
+            
+            if(!alasan.trim()) return;
+
+            if(jadwalYangDipilih) {
+                document.getElementById(jadwalYangDipilih).style.display = 'none';
+                dbJadwal = dbJadwal.filter(j => j.id !== jadwalYangDipilih);
+            }
+            
+            tutupModal('modal-tolak');
+            tampilkanToast("Ajuan jadwal telah Ditolak.", "danger");
+        }
+
+        /* --- 6. TOAST NOTIFICATION UTILITY --- */
+        let toastTimeout;
+        function tampilkanToast(message, type = 'success') {
+            const toast = document.getElementById('global-toast');
+            const icon = toast.querySelector('i');
+            const text = document.getElementById('toast-msg');
+            
+            text.innerText = message;
+            toast.className = `toast toast-${type}`;
+            
+            if(type === 'success') {
+                icon.className = 'fas fa-check-circle';
+            } else if(type === 'danger') {
+                icon.className = 'fas fa-exclamation-circle';
+            } else {
+                icon.className = 'fas fa-info-circle';
+            }
+
+            toast.classList.add('show');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
